@@ -1027,6 +1027,8 @@ export function Gallery() {
     c(locale, 'galleryCraft'),
   ];
 
+  const filterIcons = [UtensilsCrossed, Star, HomeIcon, Leaf];
+
   return (
     <>
       <main className="wrap">
@@ -1038,50 +1040,74 @@ export function Gallery() {
           </p>
         </div>
 
-        <div className="filters">
-          {labels.map((label, i) => {
-            const key = filterKeys[i];
-            return (
-              <Button
-                key={key}
-                type="button"
-                variant={filter === key ? 'default' : 'outline'}
-                className={cn(
-                  'chip h-11 rounded-full px-4 text-xs font-semibold',
-                  filter === key
-                    ? 'active bg-[var(--brand-forest)] text-[var(--text-inverse)]'
-                    : 'bg-[var(--bg-surface)] text-[var(--text-secondary)]'
-                )}
-                onClick={() => {
-                  setSelected(null);
-                  setFilter(key);
-                }}
-              >
-                {label}
-              </Button>
-            );
-          })}
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-2">
+          <div
+            role="tablist"
+            aria-label={c(locale, 'galleryTitle')}
+            className="inline-flex flex-wrap items-center gap-1.5 rounded-2xl border border-[rgba(185,154,82,0.28)] bg-[rgba(255,253,248,0.88)] p-1.5 shadow-[0_8px_24px_rgba(23,61,43,0.06)] backdrop-blur-md sm:rounded-full"
+          >
+            {labels.map((label, i) => {
+              const key = filterKeys[i];
+              const Icon = filterIcons[i] ?? UtensilsCrossed;
+              const isActive = filter === key;
+              return (
+                <Button
+                  key={key}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  variant={isActive ? 'default' : 'ghost'}
+                  className={cn(
+                    'chip h-10 rounded-full px-4 text-xs font-semibold transition-all',
+                    isActive
+                      ? 'active bg-[var(--brand-forest)] text-[var(--text-inverse)] shadow-xs hover:bg-[var(--brand-forest-hover)]'
+                      : 'text-[var(--text-secondary)] hover:bg-[var(--brand-forest-soft)]/70 hover:text-[var(--brand-forest)]'
+                  )}
+                  onClick={() => {
+                    setSelected(null);
+                    setFilter(key);
+                  }}
+                >
+                  <Icon className="size-3.5" />
+                  <span>{label}</span>
+                </Button>
+              );
+            })}
+          </div>
+
+          <Badge
+            variant="outline"
+            className="h-9 rounded-full border-[rgba(185,154,82,0.3)] bg-[rgba(255,253,248,0.82)] px-4 text-xs font-medium text-[var(--text-secondary)] backdrop-blur-sm"
+          >
+            {c(locale, 'galleryView')} · {items.length}
+          </Badge>
         </div>
 
-        <div className="gallery-grid pt-8 pb-16">
+        <div className="gallery-grid pt-6 pb-16">
           {items.map(([im, cap], i) => (
             <button
               key={im}
               type="button"
               onClick={() => setSelected(i)}
               aria-label={`${c(locale, 'galleryView')} · ${categoryLabel(locale, cap)}`}
-              className="group overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-left shadow-[var(--shadow-sm)] transition-transform hover:-translate-y-0.5"
+              className="group overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 text-left shadow-[0_8px_26px_rgba(23,61,43,0.07)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent-gold)] hover:shadow-[0_14px_32px_rgba(23,61,43,0.12)]"
             >
               <div className="overflow-hidden">
                 <img
                   src={im}
                   alt={`${categoryLabel(locale, cap)} · ${c(locale, 'galleryPhoto')}`}
-                  className="rounded-none transition-transform duration-300 group-hover:scale-105"
+                  className="rounded-none transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
-              <span className="block px-4 py-3 text-sm font-medium text-[var(--brand-walnut)]">
-                {categoryLabel(locale, cap)} · {c(locale, 'gallerySample')}
-              </span>
+              <div className="flex items-center justify-between gap-2 px-4 py-3.5">
+                <span className="text-sm font-medium text-[var(--brand-walnut)]">
+                  {categoryLabel(locale, cap)}
+                </span>
+                <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent-gold-ink)] opacity-80 transition-opacity group-hover:opacity-100">
+                  <span>{c(locale, 'galleryView')}</span>
+                  <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </div>
             </button>
           ))}
         </div>
