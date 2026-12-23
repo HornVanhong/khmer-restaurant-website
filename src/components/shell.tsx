@@ -116,7 +116,7 @@ export function Header() {
             KHMER <em className="not-italic font-normal text-[var(--accent-gold)]">TABLE</em>
           </span>
           <small className="brand-sub">
-            {locale === 'km' ? 'ម្ហូបកម្ពុជា' : 'CAMBODIAN DINING'} · {c(locale, 'sampleTag')}
+            {locale === 'km' ? 'ម្ហូបកម្ពុជាសហសម័យ' : 'MODERN CAMBODIAN CUISINE'}
           </small>
         </span>
       </Link>
@@ -433,7 +433,7 @@ export function Footer() {
       </div>
       <div className="wrap footer-bottom">
         <span>{c(locale, 'footerCopyright')}</span>
-        <span>{c(locale, 'staticPreview')}</span>
+        <span>{c(locale, 'notice')}</span>
       </div>
     </footer>
   );
@@ -601,13 +601,10 @@ export function DishCard({ dish }: { dish: (typeof dishes)[number] }) {
             </p>
           </div>
           <div className="shrink-0 text-right">
-            <div className="text-sm font-semibold tabular-nums text-[var(--brand-forest)]">
+            <div className="text-base font-semibold tabular-nums text-[var(--brand-forest)]">
               {currency === 'KHR'
                 ? `≈ ${formatDemoPrice(dish.price, locale, currency)}`
                 : formatDemoPrice(dish.price, locale, currency)}
-            </div>
-            <div className="text-[10px] text-[var(--text-tertiary)]">
-              {currency === 'USD' ? c(locale, 'priceDemo') : c(locale, 'approxDemo')}
             </div>
           </div>
         </div>

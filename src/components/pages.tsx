@@ -11,7 +11,6 @@ import {
   ChevronRight,
   Clock,
   Coffee,
-  Flame,
   Flower2,
   Globe,
   Home as HomeIcon,
@@ -72,7 +71,13 @@ import { Textarea } from '@/components/ui/textarea';
 import { BrandMark, DishCard } from '@/components/shell';
 import { StatusPill } from '@/components/status-pill';
 import { useSite } from '@/context/site';
-import { categories, dishes, photo } from '@/data/site';
+import {
+  categories,
+  DELIVERY_FEE_CENTS,
+  dishes,
+  FREE_DELIVERY_THRESHOLD_CENTS,
+  photo,
+} from '@/data/site';
 import {
   c,
   categoryLabel,
@@ -125,7 +130,6 @@ export function Home() {
             <p className="hero-lead">
               {c(locale, 'story')} {c(locale, 'homeIntro')}
             </p>
-            <p className="hero-demo">{c(locale, 'heroDemo')}</p>
             <div className="hero-actions">
               <Button
                 asChild
@@ -269,33 +273,6 @@ export function Home() {
       </section>
 
       <section className="section muted">
-        <div className="wrap">
-          <div className="section-head">
-            <div>
-              <span className="eyebrow mb-2">
-                {c(locale, 'sampleTestimonials')}
-              </span>
-              <h2>{c(locale, 'guestImpressions')}</h2>
-            </div>
-          </div>
-          <div className="quote-grid">
-            {[
-              c(locale, 'lovelyMeal'),
-              c(locale, 'thoughtful'),
-              c(locale, 'welcoming'),
-            ].map((q, i) => (
-              <blockquote key={q}>
-                {q}
-                <p className="mt-3 text-xs text-[var(--text-tertiary)]">
-                  — {c(locale, 'sampleGuest')} {i + 1}
-                </p>
-              </blockquote>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
         <div className="wrap story-grid">
           <div>
             <span className="eyebrow">{c(locale, 'sampleLocation')}</span>
@@ -355,7 +332,6 @@ export function MenuPage() {
     c(locale, 'categoryMain'),
     c(locale, 'categoryCurry'),
     c(locale, 'categoryNoodles'),
-    c(locale, 'categoryGrill'),
     c(locale, 'categoryStarters'),
     c(locale, 'categoryDessert'),
   ];
@@ -365,7 +341,6 @@ export function MenuPage() {
     Star,
     Soup,
     Utensils,
-    Flame,
     Leaf,
     Coffee,
   ];
@@ -548,7 +523,6 @@ export function Detail({ slug }: { slug: string }) {
                       : d.tag
                     : c(locale, 'sampleDish')}
                 </StatusPill>
-                <StatusPill tone="neutral">{c(locale, 'demoContent')}</StatusPill>
                 {d.available === false && (
                   <StatusPill tone="danger">{c(locale, 'unavailable')}</StatusPill>
                 )}
@@ -954,17 +928,6 @@ export function About() {
                   {c(locale, 'roomText')}
                 </p>
               </div>
-
-              <Card className="border-l-2 border-l-[var(--accent-gold-line)] bg-[var(--bg-surface)] shadow-none">
-                <CardContent className="space-y-1 p-5">
-                  <p className="font-semibold text-[var(--brand-walnut)]">
-                    {c(locale, 'chefProfile')}
-                  </p>
-                  <p className="text-sm text-[var(--text-secondary)]">
-                    {c(locale, 'chefPending')}
-                  </p>
-                </CardContent>
-              </Card>
             </div>
 
             <div className="group overflow-hidden rounded-2xl border-4 border-white bg-[var(--bg-surface)] shadow-[0_16px_42px_rgba(10,30,51,0.1)]">
@@ -1415,10 +1378,10 @@ export function Reservation() {
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="main">
-                          {c(locale, 'mainHall')} · {c(locale, 'sampleTag')}
+                          {c(locale, 'mainHall')}
                         </SelectItem>
                         <SelectItem value="courtyard">
-                          {c(locale, 'courtyard')} · {c(locale, 'sampleTag')}
+                          {c(locale, 'courtyard')}
                         </SelectItem>
                         <SelectItem value="none">
                           {c(locale, 'noPreference')}
@@ -1569,7 +1532,7 @@ export function Contact() {
           </div>
 
           <CardContent className="space-y-5 p-5 sm:p-6">
-            <div className="grid grid-cols-1 gap-4 border-b border-[var(--border-subtle)] pb-5 sm:grid-cols-3 sm:divide-x sm:divide-[var(--border-subtle)]">
+            <div className="grid grid-cols-1 gap-4 border-b border-[var(--border-subtle)] pb-5 sm:grid-cols-[0.9fr_1.3fr_0.8fr] sm:divide-x sm:divide-[var(--border-subtle)]">
               <div className="flex items-start gap-2.5 sm:pr-3">
                 <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-[var(--brand-forest-soft)] text-[var(--brand-forest)]">
                   <MapPin className="size-4" />
@@ -1579,13 +1542,19 @@ export function Contact() {
                 </p>
               </div>
 
-              <div className="flex items-start gap-2.5 sm:px-3">
+              <div className="flex min-w-0 items-start gap-2.5 sm:px-3">
                 <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-[var(--brand-forest-soft)] text-[var(--brand-forest)]">
                   <Phone className="size-4" />
                 </span>
-                <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
-                  {c(locale, 'contactPending')}
-                </p>
+                <div className="min-w-0 space-y-0.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                  {c(locale, 'contactPending')
+                    .split(' · ')
+                    .map((item) => (
+                      <p key={item} className="m-0 break-words">
+                        {item}
+                      </p>
+                    ))}
+                </div>
               </div>
 
               <div className="flex items-start gap-2.5 sm:pl-3">
@@ -1901,6 +1870,13 @@ export function Checkout() {
   const [pay, setPay] = useState<'cash' | 'khqr'>('cash');
   const [done, setDone] = useState(false);
   const [formError, setFormError] = useState('');
+  const deliveryFee =
+    method === 'delivery'
+      ? total > FREE_DELIVERY_THRESHOLD_CENTS
+        ? 0
+        : DELIVERY_FEE_CENTS
+      : 0;
+  const grandTotal = total + deliveryFee;
 
   return (
     <>
@@ -1958,10 +1934,26 @@ export function Checkout() {
                   </p>
                 ))}
                 <Separator />
-                <p className="flex justify-between font-semibold">
+                <p className="flex justify-between">
                   <span>{c(locale, 'subtotal')}</span>
                   <span className="tabular-nums">
                     {formatDemoPrice(total, locale, currency)}
+                  </span>
+                </p>
+                {method === 'delivery' && (
+                  <p className="flex justify-between text-[var(--text-secondary)]">
+                    <span>{c(locale, 'deliveryFeeLabel')}</span>
+                    <span className="tabular-nums">
+                      {deliveryFee === 0
+                        ? c(locale, 'freeDeliveryLabel')
+                        : formatDemoPrice(deliveryFee, locale, currency)}
+                    </span>
+                  </p>
+                )}
+                <p className="flex justify-between font-semibold">
+                  <span>{c(locale, 'estimatedTotalLabel')}</span>
+                  <span className="tabular-nums">
+                    {formatDemoPrice(grandTotal, locale, currency)}
                   </span>
                 </p>
               </div>
@@ -2181,12 +2173,28 @@ export function Checkout() {
                 <Separator />
                 <div className="flex justify-between">
                   <span>{c(locale, 'subtotal')}</span>
-                  <b className="tabular-nums">
+                  <span className="tabular-nums">
                     {formatDemoPrice(total, locale, currency)}
+                  </span>
+                </div>
+                {method === 'delivery' && (
+                  <div className="flex justify-between text-[var(--text-secondary)]">
+                    <span>{c(locale, 'deliveryFeeLabel')}</span>
+                    <span className="tabular-nums">
+                      {deliveryFee === 0
+                        ? c(locale, 'freeDeliveryLabel')
+                        : formatDemoPrice(deliveryFee, locale, currency)}
+                    </span>
+                  </div>
+                )}
+                <div className="flex justify-between font-semibold text-[var(--brand-walnut)]">
+                  <span>{c(locale, 'estimatedTotalLabel')}</span>
+                  <b className="tabular-nums">
+                    {formatDemoPrice(grandTotal, locale, currency)}
                   </b>
                 </div>
                 <p className="text-xs text-[var(--text-tertiary)]">
-                  {c(locale, 'deliveryTbd')}
+                  {c(locale, 'deliveryServer')}
                 </p>
               </CardContent>
             </Card>
