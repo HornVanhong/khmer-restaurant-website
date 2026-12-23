@@ -273,3 +273,162 @@ Use reusable components and mock data.
 Keep the code clean, maintainable and ready for future backend integration.
 
 Do not move to backend development until Phase 1 UI is reviewed and approved.
+
+# PARALLEL AGENT EXECUTION — PHASE 2
+
+## Current Project Status
+
+Phase 1 — Static Website Implementation: COMPLETED.
+
+The following have already been implemented:
+
+- Homepage and shared navigation.
+- Menu and food detail pages.
+- About, Gallery and Contact.
+- Reservation static UI.
+- Cart and checkout mock interactions.
+- Admin visual foundation.
+- English and Khmer language switcher.
+
+Existing implementation must be preserved unless a specific issue requires modification.
+
+## PHASE 2 — PARALLEL QUALITY IMPROVEMENT
+
+The Project Coordinator should allow Gemini and Codex to work simultaneously on independent tasks.
+
+### AGENT 1 — GEMINI: UI/UX AUDITOR
+
+Primary responsibility: Review and evaluate the existing website.
+
+Tasks:
+
+1. Inspect all implemented pages.
+2. Review visual consistency against the Modern Khmer Luxury design system.
+3. Evaluate desktop, tablet and mobile responsiveness.
+4. Review Khmer and English typography and localization.
+5. Check spacing, alignment, colors, images and component hierarchy.
+6. Review navigation and user experience.
+7. Check accessibility and interaction states.
+8. Identify missing or incomplete UI elements.
+
+Deliverable:
+
+- Create `docs/[GEMINI-UI-UX-AUDIT.md](http://GEMINI-UI-UX-AUDIT.md)`.
+- Include issue severity: Critical, High, Medium or Low.
+- Include affected file paths and components.
+- Provide specific implementation recommendations.
+
+Restrictions:
+
+- Do not modify application source code.
+- Do not redesign the website from scratch.
+- Do not change the existing design specification.
+
+### AGENT 2 — CODEX: TECHNICAL QUALITY ENGINEER
+
+Primary responsibility: Improve technical quality independently of Gemini's visual review.
+
+Tasks:
+
+1. Investigate and fix ESLint 9 configuration issues.
+2. Investigate Next.js lockfile and repository-root warnings.
+3. Review TypeScript quality.
+4. Review cart persistence and data structure.
+5. Ensure selected dish options and notes are handled correctly in frontend state.
+6. Review component reusability.
+7. Review code organization and project documentation.
+8. Verify existing frontend interactions.
+
+Deliverable:
+
+- Implement safe technical improvements.
+- Document changed files.
+- Run available typecheck, lint and build commands.
+- Report remaining technical issues.
+
+Restrictions:
+
+- Do not perform a full visual redesign.
+- Do not modify Gemini's audit report.
+- Avoid editing shared UI files unless technically necessary.
+- Do not introduce backend services or dependencies without justification.
+
+## PARALLEL EXECUTION RULES
+
+1. Gemini and Codex may start simultaneously.
+2. Both agents must inspect the current repository before working.
+3. Assign separate responsibilities and avoid overlapping file modifications.
+4. Gemini owns the UI/UX audit report.
+5. Codex owns technical implementation and technical fixes.
+6. Neither agent may overwrite the other's deliverables.
+7. The Project Coordinator monitors both tasks.
+
+If agents share a working directory:
+
+- Use separate Git branches or isolated worktrees where supported.
+- Do not allow simultaneous edits to the same files.
+- Coordinate integration after both tasks finish.
+
+## PHASE 3 — INTEGRATION AND IMPLEMENTATION
+
+After both agents complete their independent tasks:
+
+1. Project Coordinator reviews Gemini's audit.
+2. Project Coordinator reviews Codex's technical report.
+3. Codex implements the approved UI/UX improvements.
+4. Preserve existing functionality and design identity.
+5. Resolve integration conflicts.
+6. Run complete verification.
+
+## PHASE 4 — FINAL QUALITY ASSURANCE
+
+Final verification must include:
+
+- Homepage visual review.
+- All public pages.
+- Desktop, tablet and mobile layouts.
+- Khmer and English localization.
+- Menu and dish interactions.
+- Cart and checkout.
+- Gallery keyboard navigation.
+- Accessibility basics.
+- TypeScript checks.
+- ESLint checks.
+- Production build.
+
+Do not claim visual verification unless the website has actually been inspected in a browser.
+
+## FINAL REPORT
+
+The Project Coordinator must provide:
+
+1. Gemini audit summary.
+2. Codex implementation summary.
+3. Files modified by each agent.
+4. Integration issues.
+5. Verification results.
+6. Remaining limitations.
+7. Recommended next development phase.
+
+IMPORTANT:  
+The project remains STATIC UI ONLY.
+
+Do not introduce backend APIs, databases, authentication, real payments, or real order/reservation submissions.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

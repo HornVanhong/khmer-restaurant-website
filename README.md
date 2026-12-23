@@ -24,3 +24,7 @@ This pack is a project-specific overlay, not a replacement for the original skel
 ## Recommended first milestone
 
 Build the responsive bilingual customer-facing shell and homepage using realistic sample content. Do not implement real payment capture, delivery dispatch, or production authentication until the business rules and provider credentials are confirmed.
+
+## Shared documentation
+
+The shared design, workflow, and test documentation is indexed in [`docs/README.md`](docs/README.md). The root `PRD.md` and `FRD.md` are canonical for product requirements; matching copies remain under `docs/requirements/` for the original pack structure. The root `MODERN-KHMER-LUXURY-UI-SPEC.md` is retained as supplied; implementation should follow [`docs/MODERN-KHMER-LUXURY-UI-SPEC.md`](docs/MODERN-KHMER-LUXURY-UI-SPEC.md).

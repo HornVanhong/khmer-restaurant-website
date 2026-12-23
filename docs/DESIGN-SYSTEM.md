@@ -107,3 +107,7 @@ Canonical visual tokens, Khmer/English typography rules, elevation, motion, and 
 Every interactive component must implement:
 - **Default**, **Hover**, **Focus-visible** (`2px` outline ring), **Active** (`scale-[0.99]` on buttons), **Disabled** (`opacity-45 cursor-not-allowed`), **Loading** (skeleton shimmer or `aria-busy="true"` spinner), **Empty**, and **Error** (`--status-danger-ink` + explicit inline message).
 - All transitions/animations must degrade cleanly under `@media (prefers-reduced-motion: reduce)`.
+
+## Informational currency preview
+
+The header's USD/KHR toggle is a display-only demonstration. It uses a fixed illustrative rate of **1 USD = 4,100 KHR** (`DEMO_KHR_PER_USD` in `src/data/site.ts`) and rounds the displayed riel to the nearest whole number. USD cents remain the canonical sample price. This is not an exchange quote and must not be used for checkout or financial settlement; obtain an owner-approved rate and rounding policy before any production currency feature.
